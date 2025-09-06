@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelCo - Homepage</title>
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header id="header">
+    <nav>
+      <div class="logo">TravelCo</div>
+      <div class="nav-links" id="nav-links">
+        <a href="#">Home</a>
+        <a href="#destinations">Destination</a>
+        <a href="#booking">Booking</a>
+        <a href="#contacts">Contact</a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <div></div><div></div><div></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="slide active" style="background-image: url('ban1.jpg');"></div>
+    <div class="slide" style="background-image: url('ban2.jpg');"></div>
+    <div class="slide" style="background-image: url('ban3.jpg');"></div>
+    <div class="slide" style="background-image: url('ban4.jpg');"></div>
+    <div class="hero-content">
+      <h1>Explore The World</h1>
+      <p>Your Journey Begins Here – Discover Amazing Places With Us</p>
+      <a href="#destinations">Start Booking</a>
+    </div>
+    <div class="arrow left" onclick="prevSlide()">&#10094;</div>
+    <div class="arrow right" onclick="nextSlide()">&#10095;</div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="about-left">
+      <div class="about-slide active" style="background-image: url('abou1.jpg');"></div>
+      <div class="about-slide" style="background-image: url('abou2.jpg');"></div>
+      <div class="about-slide" style="background-image: url('abou3.jpg');"></div>
+      <div class="about-arrow left" onclick="prevAbout()">&#10094;</div>
+      <div class="about-arrow right" onclick="nextAbout()">&#10095;</div>
+    </div>
+    <div class="about-right">
+      <h2>About TravelCo</h2>
+      <p>
+        TravelCo is your trusted partner for unforgettable journeys. 
+        From exotic beaches to breathtaking mountains, we curate 
+        travel experiences that fit your dreams. With premium services, 
+        personalized itineraries, and 24/7 support – your adventure is 
+        in safe hands.
+      </p>
+      <a href="#">Learn More</a>
+    </div>
+  </section>
+
+  <!-- Destinations Section -->
+  <h1 class="section-title" id="destinations">Popular Destinations</h1>
+   <div class="underline"></div>
+  <section class="destinations">
+    <div class="card">
+      <img src="ban1.jpg" alt="Kerala">
+      <div class="card-content">
+        <h2>Relaxing Kerala</h2>
+        <p>Enjoy houseboat rides, lush greenery, and serene backwaters in God's Own Country.</p>
+        <div class="details"><span>4N & 5D</span><span>₹ 19,500 /-</span></div>
+        <div class="icons"><div>🏨 Hotel</div><div>🍴 Meals</div><div>🎉 Activities</div><div>🚖 Transfer</div></div>
+      </div>
+      <div class="buttons"><button class="btn details"><a href="viewdetail.html">View Details</a></button><button class="btn book">Book Now</button></div>
+    </div>
+
+    <div class="card">
+      <img src="ban2.jpg" alt="Kashmir">
+      <div class="card-content">
+        <h2>Jammu Kashmir Summer Special</h2>
+        <p>Experience snow-clad mountains, Dal Lake shikaras, and heavenly landscapes.</p>
+        <div class="details"><span>5N & 6D</span><span>₹ 35,000 /-</span></div>
+        <div class="icons"><div>🏨 Hotel</div><div>🍴 Meals</div><div>🎉 Activities</div><div>🚖 Transfer</div></div>
+      </div>
+      <div class="buttons"><button class="btn details"><a href="viewdetail.html">View Details</a></button><button class="btn book">Book Now</button></div>
+    </div>
+
+    <div class="card">
+      <img src="ban3.jpg" alt="Vietnam">
+      <div class="card-content">
+        <h2>Vibrant Vietnam</h2>
+        <p>Explore golden bridges, floating markets, and vibrant culture in Vietnam.</p>
+        <div class="details"><span>6N & 7D</span><span>₹ 68,500 /-</span></div>
+        <div class="icons"><div>🏨 Hotel</div><div>🍴 Meals</div><div>🎉 Activities</div><div>🚖 Transfer</div></div>
+      </div>
+          <div class="buttons"><button class="btn details"><a href="viewdetail.html">View Details</a></button><button class="btn book">Book Now</button></div>
+    </div>
+
+    <div class="card">
+      <img src="ban4.jpg" alt="Switzerland">
+      <div class="card-content">
+        <h2>Switzerland Escape</h2>
+        <p>Witness the Alps, scenic trains, and snow adventures in Switzerland.</p>
+        <div class="details"><span>7N & 8D</span><span>₹ 1,20,000 /-</span></div>
+        <div class="icons"><div>🏨 Hotel</div><div>🍴 Meals</div><div>🎉 Activities</div><div>🚖 Transfer</div></div>
+      </div>
+           <div class="buttons"><button class="btn details"><a href="viewdetail.html">View Details</a></button><button class="btn book">Book Now</button></div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <h1 class="section-title" id="booking">Book Your Trip</h1>
+  <section class="booking-section">
+    <div class="booking-container">
+      <h2>Book Your Trip</h2>
+       <div class="underline"></div>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email ID</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <select id="destination" required>
+            <option value="">-- Select Destination --</option>
+            <option value="kerala">Kerala</option>
+            <option value="goa">Goa</option>
+            <option value="rajasthan">Rajasthan</option>
+            <option value="manali">Manali</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="checkin">Check-in Date</label>
+          <input type="date" id="checkin" required>
+        </div>
+        <div class="form-group">
+          <label for="checkout">Check-out Date</label>
+          <input type="date" id="checkout" required>
+        </div>
+        <button type="submit">Confirm Booking</button>
+      </form>
+    </div>
+  </section>
+
+
+
+
+  <section class="contact" id="contacts">
+    <h1>Our Contact Details</h1>
+    <div class="underline"></div>
+
+    <div class="contact-grid">
+      <!-- Address Card -->
+      <div class="contact-card">
+        <div class="header">
+          <i class="fas fa-map-marker-alt"></i> PUNJAB
+        </div>
+        <p>
+          Office No12 First Floor, Citi Plaza, Peer Muchalla Rd, near Dmart,<br>
+          Sector 20, Zirakpur, Sanauli, Punjab 140603
+        </p>
+      </div>
+
+      <!-- Call Us Card -->
+      <div class="contact-card">
+        <div class="header">
+          <i class="fas fa-phone-alt"></i> CALL US
+        </div>
+        <p>
+          <i class="fas fa-phone"></i> +91-078377 77553 <br>
+          <i class="fas fa-phone"></i> +91-987654 3210
+        </p>
+      </div>
+
+      <!-- Email Card -->
+      <div class="contact-card">
+        <div class="header">
+          <i class="fas fa-envelope"></i> EMAIL
+        </div>
+        <p>
+          <i class="fas fa-paper-plane"></i> info@travelcompany.com <br>
+          <i class="fas fa-paper-plane"></i> support@travelcompany.com
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>Domestic Tour</h3>
+      <ul>
+        <li><a href="#">Kerala Package</a></li>
+        <li><a href="#">Kashmir Tour Package</a></li>
+        <li><a href="#">Rajasthan Tour</a></li>
+        <li><a href="#">Goa Holiday</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>International Tour</h3>
+      <ul>
+        <li><a href="#">Vietnam Tour</a></li>
+        <li><a href="#">Thailand Tour</a></li>
+        <li><a href="#">Dubai Package</a></li>
+        <li><a href="#">Europe Holiday</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Useful Links</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Destinations</a></li>
+        <li><a href="#">Booking</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Contact Details</h3>
+      <p>Office No12 First Floor, Citi Plaza,<br>
+      Peer Muchalla Rd, near Dmart,<br>
+      Zirakpur, Punjab 140603</p>
+      <p><i class="fas fa-phone"></i> +91-078377 77553</p>
+      <p><i class="fas fa-envelope"></i> support@travelcompany.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 TravelCo. All Rights Reserved.</p>
+  </div>
+</footer>
+
+    <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>Booking Confirmed 🎉</h3>
+      <p>Your trip has been booked successfully!</p>
+      <button onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

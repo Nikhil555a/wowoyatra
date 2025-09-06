@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destination Details - TravelCo</title>
+     <link rel="stylesheet" href="viewdetails.css">
+</head>
+<body>
+  <header>TravelCo – Destination Details</header>
+
+  <div class="container">
+    <!-- Left Image Slider -->
+    <div class="left">
+      <div class="slider">
+        <div class="slides">
+          <div class="slide" style="background-image:url('ban1.jpg');"></div>
+          <div class="slide" style="background-image:url('ban2.jpg');"></div>
+          <div class="slide" style="background-image:url('ban3.jpg');"></div>
+        </div>
+        <div class="dots"></div>
+      </div>
+    </div>
+
+    <!-- Right Content -->
+    <div class="right">
+      <h2>Relaxing Kerala</h2>
+      <p>
+        Discover the backwaters, lush greenery, and cultural heritage of Kerala. 
+        This package offers a unique blend of relaxation and adventure with 
+        luxury houseboat stays, traditional meals, and guided tours.
+      </p>
+      <div class="info">
+        <div><span>Duration:</span> 4 Nights / 5 Days</div>
+        <div><span>Price:</span> ₹19,500/-</div>
+      </div>
+      <div class="highlights">
+        <h3>Highlights:</h3>
+        <ul>
+          <li>Houseboat ride in Alleppey</li>
+          <li>Explore Munnar tea gardens</li>
+          <li>Traditional Kerala cuisine</li>
+          <li>Kathakali cultural show</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <button class="btn book">Book Now</button>
+        <a href="index.html"><button class="btn back">⬅ Back to Homepage</button></a>
+      </div>
+    </div>
+  </div>
+    <!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>Domestic Tour</h3>
+      <ul>
+        <li><a href="#">Kerala Package</a></li>
+        <li><a href="#">Kashmir Tour Package</a></li>
+        <li><a href="#">Rajasthan Tour</a></li>
+        <li><a href="#">Goa Holiday</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>International Tour</h3>
+      <ul>
+        <li><a href="#">Vietnam Tour</a></li>
+        <li><a href="#">Thailand Tour</a></li>
+        <li><a href="#">Dubai Package</a></li>
+        <li><a href="#">Europe Holiday</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Useful Links</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Destinations</a></li>
+        <li><a href="#">Booking</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Contact Details</h3>
+      <p>Office No12 First Floor, Citi Plaza,<br>
+      Peer Muchalla Rd, near Dmart,<br>
+      Zirakpur, Punjab 140603</p>
+      <p><i class="fas fa-phone"></i> +91-078377 77553</p>
+      <p><i class="fas fa-envelope"></i> support@travelcompany.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 TravelCo. All Rights Reserved.</p>
+  </div>
+</footer>
+
+  <script>
+    const slidesContainer=document.querySelector(".slides");
+    const slides=document.querySelectorAll(".slide");
+    const dotsContainer=document.querySelector(".dots");
+    let index=0;
+
+    // Create dots
+    slides.forEach((_,i)=>{
+      const dot=document.createElement("div");
+      dot.classList.add("dot");
+      if(i===0) dot.classList.add("active");
+      dot.addEventListener("click",()=>goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+    const dots=document.querySelectorAll(".dot");
+
+    function updateSlider(){
+      slidesContainer.style.transform=`translateX(-${index*100}%)`;
+      dots.forEach((d,i)=>d.classList.toggle("active",i===index));
+    }
+    function nextSlide(){index=(index+1)%slides.length;updateSlider();}
+    function prevSlide(){index=(index-1+slides.length)%slides.length;updateSlider();}
+    function goToSlide(i){index=i;updateSlider();}
+
+    setInterval(nextSlide,4000);
+
+    // Swipe for mobile
+    let startX=0;
+    slidesContainer.addEventListener("touchstart",(e)=>startX=e.touches[0].clientX);
+    slidesContainer.addEventListener("touchend",(e)=>{
+      let endX=e.changedTouches[0].clientX;
+      if(startX-endX>50) nextSlide();
+      else if(endX-startX>50) prevSlide();
+    });
+  </script>
+</body>
+</html>
